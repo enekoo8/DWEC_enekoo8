@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario del gobierno</title>
-    <script src="index.js"></script>
 </head>
 <body>
     <p>*Datos de carácter obligatorio</p>
@@ -13,7 +12,9 @@
             <legend>DATOS DEL USUARIO</legend>
             <br>
             <label for="nombre">* Nombre:</label>
-            <input type="text" id="nombre" placeholder="Pepe" required><br><br>
+            <input type="text" id="nombre" placeholder="Pepe" required>
+            <span id="respNom"></span>
+            <br><br>
 
             <label for="primer_apellido">* Primer apellido:</label>
             <input type="text" id="primer_apellido" placeholder="Perez" required><br><br>
@@ -22,7 +23,9 @@
             <input type="text" id="segundo_apellido" placeholder="Rodriguez"><br><br>
 
             <label for="fnac">* Fecha nacimiento:</label>
-            <input type="date" id="fnac" required><br><br>
+            <input type="date" id="fnac" required> 
+            <span id="respFech"></span>
+            <br><br>
 
             <label for="doc">* Tipo documento:</label>
             <select id="doc" required>
@@ -33,6 +36,7 @@
 
             <label for="nDoc">Nº documento:</label>
             <input type="text" id="nDoc" placeholder="01234567L" required>
+            <span id="respDoc"></span>
             <div>
                 <p>&#x2139&#xFE0F Este identificador se utilizará como usuario de acceso a la Sede electrónica.</p><br>
             </div>
@@ -55,7 +59,9 @@
             <input type="password" id="repPass" required><br><br>
 
             <label for="email">Correo electrónico:</label>
-            <input type="email" id="email" required><br><br>
+            <input type="email" id="email" required>
+            <span id="respEmail"></span>
+            <br><br>
 
             <label for="repEmail">Repita correo electrónico:</label>
             <input type="email" id="repEmail" required><br><br>
@@ -71,7 +77,10 @@
             <legend>DECLARACIONES</legend>
             <input type="checkbox" id="txt">*Declaro que los datos que figuran en la solicitud de registro son ciertos, asumiendo en caso contrario, las responsabilidades que pudieran derivarse de su inexactitud y autorizando al Ministerio de Educación y Formación Profesional la consulta de los mismos en el Sistema de Verificación de Datos de Identidad de la Dirección General de la Policía.
         </fieldset>
-        <button type="button" onclick="mayorDeEdad()">Enviar</button>
+        <button type="button" onclick="validarFormulario()">Enviar</button>
     </form>
+    
+    <script src="index.js"></script>
+
 </body>
 </html>
