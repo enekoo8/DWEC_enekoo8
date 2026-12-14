@@ -3,6 +3,8 @@ function validarFormulario(){
     mayorDeEdad();
     validarDni();
     validarEmail();
+    validarContrasenia();
+    validarTelefono();
 }
 
 
@@ -16,8 +18,11 @@ function mayorDeEdad() {
 
     let edad = hoy.getFullYear() - nacimiento.getFullYear();
 
-    if (edad < 18) {
-        err.textContent = "Debes ser mayor de edad";
+    if (fNac == ""){
+        err.textContent = "El campo 'Fecha nacimiento' es obligatorio";
+        if (edad < 18) {
+            err.textContent = "Debes ser mayor de edad";
+        } 
     } else{
         err.textContent = "✔";
     }
@@ -25,12 +30,18 @@ function mayorDeEdad() {
 
 function hayNombre(){
     let nom = document.getElementById("nombre").value.trim();
-    let err = document.getElementById("respNom");
+    let apel = document.getElementById("primer_apellido").value.trim();
 
     if (nom == ""){
-        err.textContent = "El campo 'Nombre' es obligatorio"
+        document.getElementById("respNom").textContent = "El campo 'Nombre' es obligatorio"
     } else{
-        err.textContent = "✔";
+        document.getElementById("respNom").textContent = "✔";
+    }
+
+    if (apel == ""){
+        document.getElementById("respApel").textContent = "El campo 'Primer apellido' es obligatorio"
+    } else{
+        document.getElementById("respApel").textContent = "✔";
     }
 }
 
@@ -60,9 +71,55 @@ function validarEmail(){
     let err = document.getElementById("respEmail");
     let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    if (regex.test(email)) {
-        err.textContent = "✔";
+    if (email == "") {
+        err.textContent = "Debe rellenar el campo 'Correo electrónico'";
+    }else if (regex.test(email)) {
+        if (email == repEmail) {
+            err.textContent = "✔";
+        }else{
+            err.textContent = "Los correos electrónicos no coinciden";
+        }
     }else{
-        err.textContent = "Formato NO válido"
+        err.textContent = "Formato NO válido";
+    }
+}
+
+function validarContrasenia(){
+    let pass = document.getElementById("pass").value;
+    let repPass = document.getElementById("repPass").value;
+
+    let regex = /^(?=.*[0-9])(?=.*[!@#%^&*]).{13,}$/;
+
+    if (pass == "") {
+        alert("Debe rellenar el campo Contraseña");
+        return false;
+    }else if (repPass == "") {
+        alert("Debe rellenar el campo Repetir contraseña");
+        return false;
+    }else if (pass != repPass) {
+        alert("Las contraseñas no coinciden");
+        return false;
+    }else if (!regex.test(pass)) {
+        alert("La contraseña debe tener más de 12 caracteres, al menos un número y un símbolo (!@#%^&*)");
+        return false;
+    }else{
+        return true;
+    }
+}
+
+function validarTelefono(){
+    let movil = document.getElementById("movil").value.trim();
+    let err = document.getElementById("respTel");
+    let regex = /^(\+|6|7|8|9)[0-9]{8,}$/;
+
+    if (movil == "") {
+        err.textContent = "Debe rellenar el campo 'Teléfono móvil'";
+        return false;
+    }else if (!regex.test(movil)) {
+        err.textContent = "El teléfono debe empezar por 6, 7, 8, 9 o + y tener al menos 9 dígitos";
+        return false;
+    }else{
+        err.textContent = "✔";
+        return true;
     }
 }
