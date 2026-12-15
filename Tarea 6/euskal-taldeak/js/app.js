@@ -1,6 +1,6 @@
 let formulario = document.getElementById("formulario-grupo");
-let nombre_grupo = document.getElementById("nombre-grupo");
-let estilo_grupo = document.getElementById("estilo-grupo");
+let nombre_grupo = document.getElementById("nombre-grupo").value.trim();
+let estilo_grupo = document.getElementById("estilo-grupo").value.trim();
 let msj = document.getElementById("mensaje");
 let kont = document.getElementById("contador");
 let lista_grupos = document.getElementById("lista-grupos");
@@ -20,9 +20,24 @@ anadirGrupo("Esne Beltza", "Folk");
 kont.textContent = "Total de grupos: " + lista_grupos.children.length;
 
 formulario.addEventListener("submit", function (event) {
-event.preventDefault();
-// Aquí va vuestro código
+    event.preventDefault();
+    // Aquí va vuestro código
+    let nombre_grupo = document.getElementById("nombre-grupo").value.trim();
+    let estilo_grupo = document.getElementById("estilo-grupo").value.trim();
+
+    if (nombre_grupo == ""){
+        msj.textContent = "Debes escribir un nombre de grupo";
+        msj.style.color = "red";
+    }else{
+        anadirGrupo(nombre_grupo, estilo_grupo);
+        nombre_grupo.value = "";
+        kont.textContent = "Total de grupos: " + lista_grupos.children.length;
+        msj.textContent = "Grupo añadido correctamente";
+        msj.style.color = "green"; 
+    }
 });
+
+
 btnResaltar.addEventListener("click", function () {
 // Aquí va vuestro código
 });
