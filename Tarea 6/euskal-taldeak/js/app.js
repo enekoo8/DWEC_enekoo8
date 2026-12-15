@@ -1,9 +1,8 @@
 let formulario = document.getElementById("formulario-grupo");
-let nombre_grupo = document.getElementById("nombre-grupo").value.trim();
-let estilo_grupo = document.getElementById("estilo-grupo").value.trim();
 let msj = document.getElementById("mensaje");
 let kont = document.getElementById("contador");
 let lista_grupos = document.getElementById("lista-grupos");
+let titulo = document.getElementById("titulo");
 let btnResaltar = document.getElementById("btn-resaltar");
 let btnLimpiar = document.getElementById("btn-limpiar");
 
@@ -40,7 +39,12 @@ formulario.addEventListener("submit", function (event) {
 
 btnResaltar.addEventListener("click", function () {
 // Aquí va vuestro código
+    titulo.className = titulo.className === "destacado" ? "" : "destacado";
 });
+
 btnLimpiar.addEventListener("click", function () {
 // Aquí va vuestro código
+    lista_grupos.innerHTML = "";
+    kont.textContent = "Total de grupos: 0";
+    msj.textContent = "";
 });
