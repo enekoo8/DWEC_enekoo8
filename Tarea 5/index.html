@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario del gobierno</title>
+    <link rel="stylesheet" href="estilos/styles.css">
 </head>
+
 <body>
     <p>*Datos de carácter obligatorio</p>
-    <form >
+    <form>
         <fieldset>
             <legend>DATOS DEL USUARIO</legend>
             <br>
@@ -25,7 +28,7 @@
             <input type="text" id="segundo_apellido" placeholder="Rodriguez"><br><br>
 
             <label for="fnac">* Fecha nacimiento:</label>
-            <input type="date" id="fnac" required> 
+            <input type="date" id="fnac" required>
             <span id="respFech"></span>
             <br><br>
 
@@ -46,11 +49,17 @@
             <label for="soporte">Nº de soporte:</label>
             <input type="text" id="soporte" required><br><br>
             <div>
-                Si selecciona como Tipo de Documento DNI deberá informar el IDESP, si por el contrario selecciona NIE deberá informar el IXESP para que el Sistema pueda verificar sus Datos de Identidad con la Dirección General de la Policía.
+                Si selecciona como Tipo de Documento DNI deberá informar el IDESP, si por el contrario selecciona NIE
+                deberá informar el IXESP para que el Sistema pueda verificar sus Datos de Identidad con la Dirección
+                General de la Policía.
                 <br>
-                <a href="https://sede.educacion.gob.es/dam/jcr:328d4bc3-ea5c-4d78-99a1-93ab4c2d669a/ayuda_identidad.pdf">Ver ayuda identidad</a>
+                <a
+                    href="https://sede.educacion.gob.es/dam/jcr:328d4bc3-ea5c-4d78-99a1-93ab4c2d669a/ayuda_identidad.pdf">Ver
+                    ayuda identidad</a>
                 <br>
-                Le recordamos en tal caso, que la información introducida en los campos <strong>Nombre, Primor apellido y Segundo apellido (en caso de estar informado) deben ser EXACTAMENTE IGUALES a los existentes en su documento de identificación.</strong>
+                Le recordamos en tal caso, que la información introducida en los campos <strong>Nombre, Primer apellido
+                y Segundo apellido (en caso de estar informado) deben ser EXACTAMENTE IGUALES a los existentes en su
+                documento de identificación.</strong>
                 <br><br>
             </div>
 
@@ -73,18 +82,23 @@
             <span id="respTel"></span>
             <br><br>
             <div>
-                <p>&#x2139&#xFE0F El correo electrónico y el teléfono móvil indicados se utilizarán para recibir comunicaciones relativas a los trámites implementados en esta sede electrónica.</p>
+                <p>&#x2139&#xFE0F El correo electrónico y el teléfono móvil indicados se utilizarán para recibir
+                    comunicaciones relativas a los trámites implementados en esta sede electrónica.</p>
             </div>
         </fieldset>
 
         <fieldset style="margin-top: 1%;">
             <legend>DECLARACIONES</legend>
-            <input type="checkbox" id="txt">*Declaro que los datos que figuran en la solicitud de registro son ciertos, asumiendo en caso contrario, las responsabilidades que pudieran derivarse de su inexactitud y autorizando al Ministerio de Educación y Formación Profesional la consulta de los mismos en el Sistema de Verificación de Datos de Identidad de la Dirección General de la Policía.
+            <input type="checkbox" id="txt">*Declaro que los datos que figuran en la solicitud de registro son ciertos,
+            asumiendo en caso contrario, las responsabilidades que pudieran derivarse de su inexactitud y autorizando al
+            Ministerio de Educación y Formación Profesional la consulta de los mismos en el Sistema de Verificación de
+            Datos de Identidad de la Dirección General de la Policía.
         </fieldset>
         <button type="button" onclick="validarFormulario()">Enviar</button>
     </form>
-    
-    <script src="index.js"></script>
+
+    <script src="js/index.js"></script>
 
 </body>
+
 </html>
