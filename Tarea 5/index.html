@@ -9,17 +9,18 @@
 </head>
 
 <body>
-    <p>*Datos de carácter obligatorio</p>
+    <!-- Indica que los campos marcados con asterisco son obligatorios -->
+    <p><span class="obligatorio">*</span> Datos de carácter obligatorio</p>
     <form>
+        <!-- Datos personales necesarios para identificar al usuario -->
         <fieldset>
             <legend>DATOS DEL USUARIO</legend>
-            <br>
-            <label for="nombre">* Nombre:</label>
+            <label for="nombre"><span class="obligatorio">*</span> Nombre:</label>
             <input type="text" id="nombre" placeholder="Pepe" required>
             <span id="respNom"></span>
             <br><br>
 
-            <label for="primer_apellido">* Primer apellido:</label>
+            <label for="primer_apellido"><span class="obligatorio">*</span> Primer apellido:</label>
             <input type="text" id="primer_apellido" placeholder="Perez" required>
             <span id="respApel"></span>
             <br><br>
@@ -27,27 +28,45 @@
             <label for="segundo_apellido">Segundo apellido:</label>
             <input type="text" id="segundo_apellido" placeholder="Rodriguez"><br><br>
 
-            <label for="fnac">* Fecha nacimiento:</label>
+            <label for="fnac"><span class="obligatorio">*</span> Fecha nacimiento:</label>
             <input type="date" id="fnac" required>
             <span id="respFech"></span>
             <br><br>
 
-            <label for="doc">* Tipo documento:</label>
+            <label for="doc"><span class="obligatorio">*</span> Tipo documento:</label>
             <select id="doc" required>
                 <option value="DNI">DNI</option>
                 <option value="NIE">NIE</option>
                 <option value="otro">Otro</option>
             </select><br><br>
 
-            <label for="nDoc">Nº documento:</label>
+            <label for="nDoc"><span class="obligatorio">*</span> Nº documento:</label>
             <input type="text" id="nDoc" placeholder="01234567L" required>
             <span id="respDoc"></span>
             <div>
                 <p>&#x2139&#xFE0F Este identificador se utilizará como usuario de acceso a la Sede electrónica.</p><br>
             </div>
 
-            <label for="soporte">Nº de soporte:</label>
-            <input type="text" id="soporte" required><br><br>
+            <label for="pass"><span class="obligatorio">*</span> Contraseña:</label>
+            <div class="password-wrapper">
+                <!-- Guía de formato sin revelar el texto introducido -->
+                <input type="password" id="pass" placeholder="Abcdef1234!" required>
+                <button type="button" class="toggle-password" onclick="alternarPassword('pass', this)"
+                    aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button>
+            </div><br><br>
+
+            <label for="repPass"><span class="obligatorio">*</span> Repita contraseña:</label>
+            <div class="password-wrapper">
+                <input type="password" id="repPass" placeholder="Repita la contraseña" required>
+                <button type="button" class="toggle-password" onclick="alternarPassword('repPass', this)"
+                    aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button>
+            </div>
+            <span id="respPass"></span>
+            <br><br>
+
+            <label for="soporte">Número de soporte/IDESP/IXESP:</label>
+            <input type="text" id="soporte" placeholder="Introduzca el IDESP o IXESP" required><br><br>
+
             <div>
                 Si selecciona como Tipo de Documento DNI deberá informar el IDESP, si por el contrario selecciona NIE
                 deberá informar el IXESP para que el Sistema pueda verificar sus Datos de Identidad con la Dirección
@@ -63,22 +82,16 @@
                 <br><br>
             </div>
 
-            <label for="pass">Contraseña:</label>
-            <input type="password" id="pass" required><br><br>
-
-            <label for="repPass">Repita contraseña:</label>
-            <input type="password" id="repPass" required><br><br>
-
-            <label for="email">Correo electrónico:</label>
-            <input type="email" id="email" required>
+            <label for="email"><span class="obligatorio">*</span> Correo electrónico:</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com" required>
             <span id="respEmail"></span>
             <br><br>
 
-            <label for="repEmail">Repita correo electrónico:</label>
-            <input type="email" id="repEmail" required><br><br>
+            <label for="repEmail"><span class="obligatorio">*</span> Repita correo electrónico:</label>
+            <input type="email" id="repEmail" placeholder="Repita el correo electrónico" required><br><br>
 
-            <label for="movil">Teléfono móvil:</label>
-            <input type="tel" id="movil" required>
+            <label for="movil"><span class="obligatorio">*</span> Teléfono móvil:</label>
+            <input type="tel" id="movil" placeholder="+34612345678" required>
             <span id="respTel"></span>
             <br><br>
             <div>
@@ -87,12 +100,93 @@
             </div>
         </fieldset>
 
-        <fieldset style="margin-top: 1%;">
+        <!-- Confirmaciones legales y consentimiento obligatorio -->
+        <fieldset>
             <legend>DECLARACIONES</legend>
-            <input type="checkbox" id="txt">*Declaro que los datos que figuran en la solicitud de registro son ciertos,
-            asumiendo en caso contrario, las responsabilidades que pudieran derivarse de su inexactitud y autorizando al
-            Ministerio de Educación y Formación Profesional la consulta de los mismos en el Sistema de Verificación de
-            Datos de Identidad de la Dirección General de la Policía.
+            <div class="declaration-check">
+                <input type="checkbox" id="txt">
+                <label for="txt"><span class="obligatorio">*</span> Declaro que los datos que figuran en la solicitud de registro son ciertos,
+                asumiendo en caso contrario, las responsabilidades que pudieran derivarse de su inexactitud y autorizando al
+                Ministerio de Educación y Formación Profesional la consulta de los mismos en el Sistema de Verificación de
+                Datos de Identidad de la Dirección General de la Policía.</label>
+            </div>
+
+            <div class="checkbox">
+                <input type="checkbox" id="consentimiento">
+                <label for="consentimiento">
+                    <span class="obligatorio">*</span> <strong>Doy mi consentimiento</strong>
+                </label>
+            </div>
+
+            <div class="informacion">
+                <h4>Información importante</h4>
+                <p>
+                    Al firmar esta petición queda establecido que usted
+                    presta su consentimiento expreso al tratamiento de
+                    sus datos personales. Lea, antes de firmar, la
+                    información básica.
+                </p>
+
+                <h4>Información básica</h4>
+                <p>
+                    Los datos personales recogidos serán incorporados
+                    en el registro de actividades de tratamiento del
+                    Ministerio de Educación y Formación Profesional
+                    denominado SEDE ELECTRÓNICA en cumplimiento del
+                    Reglamento General de Protección de Datos:
+                </p>
+            </div>
+
+            <div class="datos">
+                <p>
+                    <span class="flecha">▸</span>
+                    <strong>Responsable del tratamiento:</strong>
+                    Subsecretaría de Educación y Formación Profesional
+                </p>
+
+                <p>
+                    <span class="flecha">▸</span>
+                    <strong>Finalidad:</strong>
+                    Registro de los ciudadanos en la sede electrónica
+                    del Ministerio, para realizar trámites electrónicos
+                    de los que el ministerio es competente, comprendiendo
+                    todo el ciclo del trámite administrativo
+                </p>
+
+                <p>
+                    <span class="flecha">▸</span>
+                    <strong>Legitimación:</strong>
+                    Consentimiento del interesado y orden EDU/947/2010,
+                    de 13 de abril por la que se crea y regula el registro
+                    electrónico del Ministerio de Educación y Formación
+                    Profesional
+                </p>
+
+                <p>
+                    <span class="flecha">▸</span>
+                    <strong>Destinatarios:</strong>
+                    No están previstos
+                </p>
+
+                <p>
+                    <span class="flecha">▸</span>
+                    <strong>Derechos:</strong>
+                    Acceso, rectificación, limitación del tratamiento,
+                    portabilidad de los datos, oposición y a no ser objeto
+                    de decisiones individualizadas.
+                </p>
+            </div>
+
+            <div class="declaracion-final">
+                Declaro que he leído la INFORMACIÓN BÁSICA referente a
+                los derechos a ejercitar. Puede consultar la información
+                adicional y detallada sobre protección de datos en enlace:
+
+                <a href="https://sede.educacion.gob.es/registro-electronico/proteccion-datos"
+                    target="_blank">
+                    https://sede.educacion.gob.es/registro-electronico/proteccion-datos
+                </a>
+            </div>
         </fieldset>
         <button type="button" onclick="validarFormulario()">Enviar</button>
     </form>
