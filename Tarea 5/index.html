@@ -53,7 +53,9 @@
                 <input type="password" id="pass" placeholder="Abcdef1234!" required>
                 <button type="button" class="toggle-password" onclick="alternarPassword('pass', this)"
                     aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button>
-            </div><br><br>
+            </div><br>
+            <span id="respPass"></span>
+            <br><br>
 
             <label for="repPass"><span class="obligatorio">*</span> Repita contraseña:</label>
             <div class="password-wrapper">
@@ -61,7 +63,7 @@
                 <button type="button" class="toggle-password" onclick="alternarPassword('repPass', this)"
                     aria-label="Mostrar contraseña" title="Mostrar contraseña">👁</button>
             </div>
-            <span id="respPass"></span>
+            <span id="respRepPass"></span>
             <br><br>
 
             <label for="soporte">Número de soporte/IDESP/IXESP:</label>
@@ -88,7 +90,8 @@
             <br><br>
 
             <label for="repEmail"><span class="obligatorio">*</span> Repita correo electrónico:</label>
-            <input type="email" id="repEmail" placeholder="Repita el correo electrónico" required><br><br>
+            <input type="email" id="repEmail" placeholder="Repita el correo electrónico" required>
+            <span id="respRepEmail"></span><br><br>
 
             <label for="movil"><span class="obligatorio">*</span> Teléfono móvil:</label>
             <input type="tel" id="movil" placeholder="+34612345678" required>

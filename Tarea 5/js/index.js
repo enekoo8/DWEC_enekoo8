@@ -9,10 +9,33 @@ function validarFormulario(){
     let declaracionesValidas = validarDeclaraciones();
 
     if (nombreValido && edadValida && dniValido && emailValido && contraseniaValida && telefonoValido && declaracionesValidas) {
-        return confirm("Seguro que quiere enviar el formulario?");
+        let confirmado = confirm("Seguro que quiere enviar el formulario?");
+        if (confirmado) {
+            limpiarFormulario();
+        }
+        return confirmado;
     }
 
     return false;
+}
+
+function limpiarFormulario() {
+    let formulario = document.querySelector("form");
+    formulario.reset();
+
+    formulario.querySelectorAll("[id^='resp']").forEach(function (mensaje) {
+        mensaje.textContent = "";
+        mensaje.style.color = "";
+        mensaje.style.fontSize = "";
+    });
+
+    formulario.querySelectorAll(".toggle-password").forEach(function (boton) {
+        let campo = boton.parentElement.querySelector("input");
+        campo.type = "password";
+        boton.textContent = "👁";
+        boton.setAttribute("aria-label", "Mostrar contraseña");
+        boton.setAttribute("title", "Mostrar contraseña");
+    });
 }
 
 function validarDeclaraciones(){
@@ -137,25 +160,49 @@ function validarEmail(){
     let email = document.getElementById("email").value.trim();
     let repEmail = document.getElementById("repEmail").value.trim();
     let err = document.getElementById("respEmail");
+    let errRep = document.getElementById("respRepEmail");
     let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    let emailValido = true;
+    let repEmailValido = true;
 
     if (email == "") {
         err.textContent = "Debe rellenar el campo 'Correo electrónico'";
-        return false;
-    }else if (regex.test(email)) {
-        if (email == repEmail) {
-            err.textContent = "✔";
-            err.style.color = "green";
-            err.style.fontSize = "17px";
-            return true;
-        }else{
-            err.textContent = "Los correos electrónicos no coinciden";
-            return false;
-        }
-    }else{
+        emailValido = false;
+    } else if (!regex.test(email)) {
         err.textContent = "Formato NO válido";
-        return false;
+        emailValido = false;
     }
+
+    if (repEmail == "") {
+        errRep.textContent = "Debe repetir el correo electrónico";
+        repEmailValido = false;
+    } else if (!regex.test(repEmail)) {
+        errRep.textContent = "Formato NO válido";
+        repEmailValido = false;
+    }
+
+    if (email && repEmail && email !== repEmail) {
+        if (emailValido) {
+            err.textContent = "Los correos electrónicos no coinciden";
+        }
+        errRep.textContent = "No coincide con el correo electrónico";
+        emailValido = false;
+        repEmailValido = false;
+    } else if (emailValido && repEmailValido) {
+        err.textContent = "✔";
+        errRep.textContent = "✔";
+        err.style.color = "green";
+        errRep.style.color = "green";
+        err.style.fontSize = "17px";
+        errRep.style.fontSize = "17px";
+    }
+
+    if (!emailValido || !repEmailValido) {
+        err.style.color = "#c62828";
+        errRep.style.color = "#c62828";
+    }
+
+    return emailValido && repEmailValido;
 }
 
 function validarContrasenia(){
@@ -163,31 +210,50 @@ function validarContrasenia(){
     let pass = document.getElementById("pass").value;
     let repPass = document.getElementById("repPass").value;
     let err = document.getElementById("respPass");
-
+    let errRep = document.getElementById("respRepPass");
     let regex = /^(?=.*[0-9])(?=.*[!@#%^&*]).{13,}$/;
+    let passValida = true;
+    let repPassValida = true;
 
     if (pass == "") {
         err.textContent = "Debe rellenar el campo Contraseña";
-        err.style.color = "#c62828";
-        return false;
-    }else if (repPass == "") {
-        err.textContent = "Debe rellenar el campo 'Repetir contraseña'";
-        err.style.color = "#c62828";
-        return false;
-    }else if (pass != repPass) {
-        err.textContent = "Las contraseñas no coinciden";
-        err.style.color = "#c62828";
-        return false;
+        passValida = false;
     }else if (!regex.test(pass)) {
         err.textContent = "La contraseña debe tener más de 12 caracteres, al menos un número y un símbolo (!@#%^&*)";
-        err.style.color = "#c62828";
-        return false;
-    }else{
-        err.textContent = "✔";
-        err.style.color = "green";
-        err.style.fontSize = "17px";
-        return true;
+        passValida = false;
     }
+
+    if (repPass == "") {
+        errRep.textContent = "Debe repetir la contraseña";
+        repPassValida = false;
+    } else if (pass && repPass !== pass) {
+        errRep.textContent = "Las contraseñas no coinciden";
+        repPassValida = false;
+    } else if (!passValida) {
+        errRep.textContent = "La contraseña no cumple los requisitos";
+        repPassValida = false;
+    }
+
+    if (pass && repPass && pass !== repPass) {
+        err.textContent = "Las contraseñas no coinciden";
+        passValida = false;
+    }
+
+    if (passValida && repPassValida) {
+        err.textContent = "✔";
+        errRep.textContent = "✔";
+        err.style.color = "green";
+        errRep.style.color = "green";
+        err.style.fontSize = "17px";
+        errRep.style.fontSize = "17px";
+    }
+
+    if (!passValida || !repPassValida) {
+        err.style.color = "#c62828";
+        errRep.style.color = "#c62828";
+    }
+
+    return passValida && repPassValida;
 }
 
 function validarTelefono(){

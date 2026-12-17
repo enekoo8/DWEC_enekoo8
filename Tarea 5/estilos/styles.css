@@ -148,7 +148,9 @@ fieldset a:hover {
 #respFech,
 #respDoc,
 #respPass,
+#respRepPass,
 #respEmail,
+#respRepEmail,
 #respTel {
     color: #c62828;
     font-size: 14px;
